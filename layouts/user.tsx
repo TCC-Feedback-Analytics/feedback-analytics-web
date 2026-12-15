@@ -349,7 +349,7 @@ export default function User() {
         }}
       >
         <SidebarProvider open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
-          <div className="private-user-theme min-h-screen w-full max-w-full overflow-x-hidden bg-(--bg-primary) text-(--text-primary)">
+          <div className="private-user-theme min-h-screen w-full max-w-full overflow-x-clip bg-(--bg-primary) text-(--text-primary)">
             <header className="fixed top-0 left-0 right-0 z-50 h-16 w-full max-w-full border-b border-(--quaternary-color)/10 bg-linear-to-r from-(--bg-secondary) to-(--sixth-color) backdrop-blur-md">
               <Header
                 isSidebarOpen={isSidebarOpen}
@@ -360,7 +360,7 @@ export default function User() {
               />
             </header>
 
-            <div className="relative w-full max-w-full overflow-x-hidden bg-(--bg-primary) pt-16">
+            <div className="relative w-full max-w-full overflow-x-clip bg-(--bg-primary) pt-16">
               {/* Ativador de borda desktop */}
               <div
                 className="hidden md:block fixed left-0 top-16 z-30 h-[calc(100vh-64px)] w-2"

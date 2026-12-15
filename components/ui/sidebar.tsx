@@ -48,7 +48,7 @@ export function SidebarProvider({
 
   return (
     <SidebarContext.Provider value={value}>
-      <div className="group/sidebar-wrapper flex min-h-svh w-full max-w-full overflow-x-hidden text-(--text-primary)">
+      <div className="group/sidebar-wrapper flex min-h-svh w-full max-w-full overflow-x-clip text-(--text-primary)">
         {children}
       </div>
     </SidebarContext.Provider>
