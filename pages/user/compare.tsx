@@ -241,7 +241,7 @@ export default function CompareItems() {
 
       <section
         data-tour="tour-compare-items"
-        className="overflow-hidden rounded-2xl border border-(--quaternary-color)/10 bg-linear-to-br from-(--bg-secondary) to-(--sixth-color) shadow-sm"
+        className="relative z-10 rounded-2xl border border-(--quaternary-color)/10 bg-linear-to-br from-(--bg-secondary) to-(--sixth-color) shadow-sm"
         aria-label="O que comparar"
       >
         <div className="flex flex-col gap-4 border-b border-(--quaternary-color)/10 p-4 sm:flex-row sm:items-start sm:justify-between sm:p-6">

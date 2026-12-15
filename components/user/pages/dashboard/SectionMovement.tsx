@@ -195,25 +195,27 @@ export default function SectionMovement() {
           )}
         </div>
         <MovementChart points={data.points} bucket={data.bucket} />
-        <table className="sr-only">
-          <caption>Avaliações e média por {BUCKET_WORD[data.bucket]}</caption>
-          <thead>
-            <tr>
-              <th scope="col">Quando</th>
-              <th scope="col">Avaliações</th>
-              <th scope="col">Média</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.points.map((point) => (
-              <tr key={point.start}>
-                <th scope="row">{formatBucketLabel(point.start, data.bucket)}</th>
-                <td>{point.count}</td>
-                <td>{point.mean == null ? 'sem avaliações' : formatRating(point.mean)}</td>
+        <div className="sr-only">
+          <table>
+            <caption>Avaliações e média por {BUCKET_WORD[data.bucket]}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Quando</th>
+                <th scope="col">Avaliações</th>
+                <th scope="col">Média</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data.points.map((point) => (
+                <tr key={point.start}>
+                  <th scope="row">{formatBucketLabel(point.start, data.bucket)}</th>
+                  <td>{point.count}</td>
+                  <td>{point.mean == null ? 'sem avaliações' : formatRating(point.mean)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     );
   }
