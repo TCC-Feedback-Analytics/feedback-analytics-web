@@ -23,6 +23,8 @@ const qrFormUrl = `${window.location.origin}/feedback/qrcode?enterprise=ent-1&ca
 
 describe('useEnterpriseFeedbackLink', () => {
   afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
     vi.clearAllMocks();
     Object.assign(navigator, { share: undefined });
   });
@@ -32,6 +34,23 @@ describe('useEnterpriseFeedbackLink', () => {
     expect(result.current.feedbackUrl).toBe(formUrl);
     await waitFor(() => expect(result.current.qrCodeUrl).toBe(`data:image/png;base64,${qrFormUrl}`));
     expect(result.current.nfcUrl).toBe(`${window.location.origin}/feedback/qrcode?enterprise=ent-1&canal=nfc`);
+  });
+
+  it('baixa o QR Code sem usar fetch, que o CSP do site bloqueia em data URL', async () => {
+    const fetchMock = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
+    vi.stubGlobal('fetch', fetchMock);
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const { result } = renderHook(() => useEnterpriseFeedbackLink(enterprise));
+    await waitFor(() => expect(result.current.qrCodeUrl).not.toBe(''));
+
+    act(() => result.current.download());
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    const link = click.mock.contexts[0] as HTMLAnchorElement;
+    expect(link.getAttribute('href')).toBe(`data:image/png;base64,${qrFormUrl}`);
+    expect(link.download).toBe('qrcode-feedback-padaria-da-vovó.png');
+    expect(toast.success).toHaveBeenCalled();
+    expect(toast.error).not.toHaveBeenCalled();
   });
 
   it('sem compartilhamento nativo, compartilhar copia o link', async () => {

@@ -23,6 +23,7 @@ import {
 import { getCatalogKindBySlug } from "src/lib/constants/catalog";
 import { useQrCodeDataUrl } from "src/lib/hooks/useQrCodeDataUrl";
 import { feedbackFormUrl } from "src/lib/utils/feedbackFormUrl";
+import { downloadQrCode } from "src/lib/utils/qrcode";
 import { useDirtyTracker } from "src/lib/hooks/useDirtyTracker";
 import { useToast } from "components/public/forms/messages/useToast";
 import PageHeader from "components/user/shared/PageHeader";
@@ -173,26 +174,10 @@ function CatalogItemConfig() {
 
   const qrCodeUrl = useQrCodeDataUrl(formUrlFor("QR"));
 
-  const handleDownload = useCallback(async () => {
+  const handleDownload = useCallback(() => {
     if (!qrCodeUrl) return;
-    try {
-      const response = await fetch(qrCodeUrl);
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `qrcode-${(name || "item")
-        .toLowerCase()
-        .replace(/\s+/g, "-")}.png`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-      toast.success("QR Code baixado!", "Download iniciado automaticamente");
-    } catch (error) {
-      console.error("Erro ao baixar QR Code:", error);
-      toast.error("Erro no download", "Não foi possível baixar o QR Code");
-    }
+    downloadQrCode(qrCodeUrl, "qrcode", name || "item");
+    toast.success("QR Code baixado!", "Download iniciado automaticamente");
   }, [name, qrCodeUrl, toast]);
 
   const handleCopyLink = useCallback(async () => {
