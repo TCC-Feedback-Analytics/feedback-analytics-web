@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useQrCodeDataUrl } from 'src/lib/hooks/useQrCodeDataUrl';
 import { feedbackFormUrl } from 'src/lib/utils/feedbackFormUrl';
+import { downloadQrCode } from 'src/lib/utils/qrcode';
 import { useToast } from 'components/public/forms/messages/useToast';
 
 /**
@@ -19,26 +20,10 @@ export function useEnterpriseFeedbackLink(enterprise: { id: string; full_name?: 
   const qrFormUrl = useMemo(() => feedbackFormUrl({ enterpriseId: enterprise.id, channel: 'QR' }), [enterprise.id]);
   const qrCodeUrl = useQrCodeDataUrl(qrFormUrl);
 
-  const download = useCallback(async () => {
+  const download = useCallback(() => {
     if (!qrCodeUrl) return;
-    try {
-      const response = await fetch(qrCodeUrl);
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `qrcode-feedback-${(enterprise.full_name || 'empresa')
-        .toLowerCase()
-        .replace(/\s+/g, '-')}.png`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
-      toast.success('QR Code baixado!', 'Download iniciado automaticamente');
-    } catch (error) {
-      console.error('Erro ao baixar QR Code:', error);
-      toast.error('Erro no download', 'Não foi possível baixar o QR Code');
-    }
+    downloadQrCode(qrCodeUrl, 'qrcode-feedback', enterprise.full_name || 'empresa');
+    toast.success('QR Code baixado!', 'Download iniciado automaticamente');
   }, [enterprise.full_name, qrCodeUrl, toast]);
 
   const copyLink = useCallback(async () => {
